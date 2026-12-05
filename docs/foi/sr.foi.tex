@@ -18,7 +18,7 @@ the probability of transmission per act $\beta$.
 \end{figure}
 %===================================================================================================
 \subsection{Proof that $B_{\wph} \ge B_{\bph}$}\label{sr.foi.proof}
-In \sref{foi.prior.bhom}, we claimed that
+In \sref{foi.cla.bhom}, we claimed that
 the per-partnership probability of transmission $B$ is larger for
 within- \vs between-partnership heterogeneity
 --- $B_{\wph} \ge B_{\bph}$, from \eqrefs{eq:B.wph}{eq:B.bph}, respectively ---
@@ -133,7 +133,7 @@ It's worth noting that not all individual-based models are transmission models,
 as individual-based models can also be used for
 simulation and inference for non-infectious diseases~\cite{Silverman2021}.
 %===================================================================================================
-\subsection{Illustrative Scenario Motivating the Proposed Approach}\label{sr.foi.toy}
+\subsection{Illustrative Scenario Motivating the Effective Partnerships Adjustment}\label{sr.foi.toy}
 Consider the moment of one transmission event
 in a population of 16 monogamous partnerships, with 25\% infection prevalence
 and random mixing by infection status (Figure~\ref{fig:foi.toy.pair}).
@@ -159,9 +159,8 @@ Next, three events are possible:
   infection prevalence among $S$ and $I$, and population-level transmission risk
   all remain unchanged, on average
 \end{enumerate}
-Prior compartmental models have effectively assumed that
-event (b) always occurs before (a)
---- \ie the ``instantaneous partnership assumption''.
+Classic compartmental models have effectively assumed that
+event (b) always occurs before (a).
 This assumption is reflected in Figure~\ref{fig:foi.toy.freq},
 where the frequentist approximation does not explicitly model any individual partnerships.
 This assumption is evidently worse for longer partnerships.

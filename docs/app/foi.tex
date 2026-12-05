@@ -1,5 +1,5 @@
 %===================================================================================================
-\section{Force of Infection}\label{foi.prop}
+\section{Force of Infection}\label{foi.epa}
 The force of infection equation defines the rate at which susceptible individuals acquire infection.
 This equation thus integrates mechanistic assumptions and data regarding
 sexual partnership dynamics and modifiers of transmission risk.
@@ -38,7 +38,7 @@ Considering these limitations, we developed
 a new approach to account for post-transmission sex acts in the force of infection equation,
 which we call the \emph{Effective Partnerships Adjustment} \cite{Knight2022smdm}, described below.
 %===================================================================================================
-\subsection{Conceptual Development}\label{foi.prop.concept}
+\subsection{Conceptual Development}\label{foi.epa.concept}
 The conventional adjustment \eqref{eq:foi.B} estimates
 the proportion of sex acts which occur after transmission within each partnership.
 An alternate approach could estimate
@@ -77,8 +77,8 @@ We denote the corresponding rate as $\lambda'_{ip}$,
 representing the per-person rate of \emph{transmission},
 not \emph{acquisition} as in $\lambda_{ip}$.
 This rate $\lambda'_{ip}$ is not defined or needed in prior models
-but we develop the necessary equations below in \sref{foi.prop.eq}.
-The issue of transmission via multiple partnerships is discussed in \sref{foi.prop.mp}.
+but we develop the necessary equations below in \sref{foi.epa.eq}.
+The issue of transmission via multiple partnerships is discussed in \sref{foi.epa.mp}.
 \begin{figure}
   \centering\includegraphics[scale=1]{model.hiv.p}
   \caption{Modelled states and transitions related to HIV infection,
@@ -98,7 +98,7 @@ The issue of transmission via multiple partnerships is discussed in \sref{foi.pr
     $\delta$: partnership duration.}
 \end{figure}
 %===================================================================================================
-\subsection{Equations}\label{foi.prop.eq}
+\subsection{Equations}\label{foi.epa.eq}
 Since partnership duration is now considered separately and explicitly,
 we do not define any per-partnership probability of transmission $B$.
 Rather, we define the force of infection to directly include
@@ -158,7 +158,7 @@ and thereby transition to stratum $I_{ih\p_0}$ (``all new partners''); and
 otherwise transition between infection stages, cascade of care, activity groups, etc. as usual,
 as illustrated in Figure~\ref{fig:model.hiv.p}.
 %===================================================================================================
-\subsection{Transmission via Multiple Partnerships}\label{foi.prop.mp}
+\subsection{Transmission via Multiple Partnerships}\label{foi.epa.mp}
 We do not explicitly model the proportions of infected individuals
 who recently acquired and/or transmitted infection via
 two different partnership types, or two partnerships of the same type.
@@ -197,7 +197,7 @@ because in \eqref{eq:M.I}, $M_{I,pih}$ approaches zero as $I_{ih\p}$ approaches 
 --- i.e. all type-$p$ partnerships become HIV+ seroconcordant,
 and no more transmission can occur via these partnerships until partners change.
 %===================================================================================================
-\subsection{Transmission-Driven Seroconcordance}\label{foi.prop.tdsc}
+\subsection{Transmission-Driven Seroconcordance}\label{foi.epa.tdsc}
 Another benefit of the proposed approach is that
 we can quantify the proportion of partnerships that are seroconcordant
 due to prior transmission within the partnership.

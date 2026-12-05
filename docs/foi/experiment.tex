@@ -1,21 +1,31 @@
 \section{Experiments}\label{foi.exp}
-In this section, we describe several experiments (methods and results) to %SM: consider indicating number of experiments as can help reader with expectatons... 
-highlight differences among the various approaches %SM: various approaches that have been previously used yes?
+In this section, we present three experiments (methods and results) to
+% SM: consider indicating number of experiments as can help reader with expectatons...
+highlight differences among the various classic and newly proposed EPA approaches
+% SM: various approaches that have been previously used yes?
+% JK: yes, plus EPA (added above)
 to modelling HIV transmission via sexual partnerships.
 Specifically:
 \sref{foi.exp.xph}~and~\ref{foi.exp.dur} examine how
 the calculated per-partnership probability of transmission $B$ differs under assumptions of:
 within- \vs between-partnership heterogeneity in the per-act probability of transmission $\beta$,
-and 1-year \vs complete partnership durations $\delta$; then
-\sref{foi.exp.model} explores differences in key transmission model outputs
-among the force of infection equations from \sref{foi.prior}~and~\ref{foi.prop}.
+and 1-year \vs complete partnership durations $\delta$.
+Then, \sref{foi.exp.model} explores differences in key transmission model outputs
+among the force of infection equations from \sref{foi.cla}~and~\ref{foi.epa}.
 In many transmission models,
-a justification for chosing each specific approach is rarely given. %SM: could cite your review paper or Rao paper?
-Thus, to support future use and justification for selecting a given aproach, this section aims to illustrate potential implications of these choices.  %SM: in many ways an implication of your work is to support/inform rationale for model selection :) - i think that is what you were trying to tell me when we discussed the conclusion of the abstract!
+a justification for choosing each specific approach is rarely given \cite{Knight2022sr}.
+% SM: could cite your review paper or Rao paper?
+% JK: yes, thanks - done!
+Thus, to support future use and justification for selecting a given approach,
+this section aims to illustrate potential implications of these choices.
+% SM: in many ways an implication of your work is to support/inform rationale for model selection :)
+%     I think that is what you were trying to tell me when we discussed the conclusion of the abstract!
+% JK: Yes, I will include some concrete recommendations about this in the discussion
+%     (and also aluded to it in the abstract conclusion)
 %===================================================================================================
 \subsection{Within- \vs Between-Partnership Heterogeneity}\label{foi.exp.xph}
 For computing an average per-partnership probability of transmission $B$,
-\sref{foi.prior.xph} clarified the interpretations of
+\sref{foi.cla.xph} clarified the interpretations of
 \eqref{eq:B.wph} \vs \eqref{eq:B.bph} as modelling
 within-partnership heterogeneity (WPH) \vs between-partnership heterogeneity (BPH), respectively.
 As shown in \sref{sr.foi.proof}, $B_{\wph} \ge B_{\bph}$.
@@ -80,7 +90,7 @@ and likewise larger for risk-increasing factors (\eg anal sex)
 affecting a minority of a moderate number of sex acts ($\alpha \approx 100$).
 %===================================================================================================
 \subsection{Partnership Durations}\label{foi.exp.dur}
-As described in \sref{foi.prior.ptr}, multiple prior models have
+As described in \sref{foi.cla.ptr}, multiple prior models have
 implicitly assumed a maximum partnership duration $\delta \le 1$ year.
 As such, the adjustment for inert sex acts \eqref{eq:B} would have reduced effect.
 This reduction can be quantified via
@@ -118,15 +128,15 @@ to overall transmission, as further evidenced below in \sref{foi.exp.model}.
 Next, we sought to explore how different approaches to
 modelling and parameterizing the force of infection equation
 influence key outputs from a full transmission model.
-We focused on two aspects of prior approaches:
-whether or not partnership durations are effectively capped at 1 year (\sref{foi.prior.dur}), and
-whether incidence is aggregated across partnerships as a rate \vs proportion (\sref{foi.prior.ptr}).
-Thus, we considered 3 prior approaches:
+We focused on two aspects of classic approaches:
+whether or not partnership durations are effectively capped at 1 year (\sref{foi.cla.dur}), and
+whether incidence is aggregated across partnerships as a rate \vs proportion (\sref{foi.cla.ptr}).
+Thus, we considered 3 classic approaches:
 \emph{Instantaneous Rate-Duration}~(\ird),
 \emph{Instantaneous Rate-1-Year}~(\iry), and
 \emph{Instantaneous Proportion-1-Year}~(\ipy),
 plus the \emph{Effective Partnerships Adjustment} (\epa) approach
-proposed in \sref{foi.prop}
+proposed in \sref{foi.epa}
 (Table~\ref{tab:foi.models}).
 Among these 4 approaches, we sought to characterize (aims):
 \begin{enumerate}
@@ -154,7 +164,7 @@ how prevention priorities could differ when informed by distinct models using ea
 %---------------------------------------------------------------------------------------------------
 \paragraph{Eswatini HIV Transmission Model}
 We integrated each approach within an existing compartmental model
-of heterosexual HIV transmission in Eswatini \cite{Knight2024art}
+of heterosexual HIV transmission in Eswatini \cite{Knight2026art}
 (full details in Appendix~\ref{mod}).
 Briefly, the model includes: 2~sexes, 4~levels of sexual activity
 (including female sex workers [FSW] and their clients)
@@ -208,7 +218,7 @@ Most posterior parameter distributions also differed significantly among approac
 \paragraph{Transmission-Driven Seroconcordance}
 Figure~\ref{fig:fit.tdsc.foi} illustrates the modelled
 transmission-driven seroconcordance (TDSC) proportion for each partnership type
-among infected individuals --- \ie using denominator (b) from \sref{foi.prop.tdsc}.
+among infected individuals --- \ie using denominator (b) from \sref{foi.epa.tdsc}.
 This model output is only possible under the \epa approach, and reflects
 the relative reduction in onward transmission risk among infected individuals
 due to infections ``trapped'' within partnerships.
@@ -275,7 +285,7 @@ especially during epidemic growth.
     \label{fig:foi.ep.incidence.\var}
   \end{subfigure}}
   \caption{HIV incidence among selected risk groups,
-    estimated under different prior force of infection approaches (colours)
+    estimated under different classic force of infection approaches (colours)
     \vs the \emph{Effective Partnerships Adjustment} approach using equal model parameters}
   \label{fig:foi.ep.incidence}
   \floatfoot{\fffoi;

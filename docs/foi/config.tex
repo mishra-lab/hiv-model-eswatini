@@ -21,11 +21,8 @@
 \newcommand{\fffoi}{Table~\ref{tab:foi.models} gives approach definitions}
 \newcommand{\fftpaf}{TPAF: transmission population attributable fraction, \sref{foi.exp.mod.tpaf}}
 %---------------------------------------------------------------------------------------------------
-% bib
+% misc
 \addbibresource{/home/jesse/refs/library.bib}
-\renewcommand{\bibfont}{\footnotesize}
-\usepackage[colorlinks,citecolor=violet,linkcolor=purple,urlcolor=blue]{hyperref}
-% lineno
-\usepackage{lineno}
-\renewcommand{\linenumberfont}{%
-  \normalfont\scriptsize\ttfamily\color{gray}}
+\usepackage{lineno,accsupp}
+\renewcommand{\linenumberfont}[1]{\BeginAccSupp{ActualText={}}
+  \normalfont\scriptsize\ttfamily\color{gray}#1\EndAccSupp{}}

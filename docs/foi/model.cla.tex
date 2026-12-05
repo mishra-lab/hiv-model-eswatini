@@ -1,4 +1,4 @@
-\section{Prior Approaches: Instantaneous Partnerships}\label{foi.prior}
+\section{Classic Approaches: Critical Review}\label{foi.cla}
 The earliest HIV transmission models \cite{Anderson1986}
 were adapted from models of other sexually transmitted diseases,
 especially gonorrhea \cite{Yorke1978,Nold1980,Hethcote1982}.
@@ -17,7 +17,7 @@ susceptibility (\eg due to genital ulcer disease, etc.)
 As this heterogeneity was quantified \cite{Gray2001}
 % SM: which heterogeneity? suggest indicating what "this" might refer to?
 % JK: hopefully it is clearer now?
-and incorporated into HIV transmission models \cite{Moghadas2003},
+and explicitly incorporated into HIV transmission models \cite{Moghadas2003},
 the probability of transmission was increasingly parameterized
 per act rather than per partnership.
 \par
@@ -34,19 +34,20 @@ is applied at the moment of partnership change \cite{Dietz1988sti}.
 This cumulative risk can be defined in terms of
 the average total numbers of sex acts per partnership,
 but the timing of specific sex acts or other events within partnerships
-cannot be captured in traditional compartmental models.
-Further implications of the ``instantaneous partnership assumption''
+cannot be captured in classic compartmental models.
+Further implications of this classic approach
 and alternate modelling frameworks which avoid this assumption
-are discussed below in \sref{foi.prior.lims}, \ref{foi.prop}, and \ref{sr.foi.alt}
+are discussed below in \sref{foi.cla.lims}, \ref{foi.epa}, and \ref{sr.foi.alt}
 \par
 Thus, over the last 3 decades, different force of infection equations
 have been designed for compartmental models which
 explicitly aggregate the risk of transmission across different numbers and types of sex acts,
 and likewise across different numbers and types of sexual partnerships.
-The remainder of this section reviews these equations and their assumptions in detail.
+The remainder of this section reviews these equations and their assumptions in detail,
+walking step-wise through key elements.
 %===================================================================================================
-\subsection{Aggregating Sex Acts within a Partnership}\label{foi.prior.bhom}
-To account for inert sex acts within ongoing partnerships,
+\subsection{Aggregating Sex Acts within a Partnership}\label{foi.cla.bhom}
+First, to account for inert sex acts within ongoing partnerships,
 the per-partnership probability of transmission $B$ was conceptualized as follows \cite{Allard1990}.
 Let $A$ denote the total number of sex acts in the partnership,
 and $\beta$ denote the probability of transmission per act.
@@ -103,14 +104,14 @@ as follows (illustrated in Figure~\ref{fig:binom.inert}):
     $\alpha$: fraction of total acts (within or between partnerships).}
 \end{figure}
 %===================================================================================================
-\subsection{Heterogeneity in the Per-Act Probability of Transmission}\label{foi.prior.xph}
-As noted above, the per-act probability of transmission $\beta$ is heterogeneous,
-varying with factors like: HIV infection stage, genital ulcer disease, condom use, etc.
+\subsection{Heterogeneity in the Per-Act Probability of Transmission}\label{foi.cla.xph}
+As noted above, the per-act probability of transmission $\beta$ is in fact heterogeneous,
+varying with factors like: HIV infection stage, genital ulcer disease, and condom use
 \cite{Boily2009,Giannou2016}.
 The next step in developing a force of infection equation is to extend \eqref{eq:B}
-to allow heterogeneity in $\beta$ \cite{Allard1990}.
+to allow heterogeneity in $\beta$.
 Let $\beta_f$ denote the probability of transmission associated
-with a particular factor (or combination of factors) $f$; and
+with a particular factor (or combination of factors) $f$, and
 let $\alpha_f$ denote the proportion of acts $A$ in an average partnership
 having transmission probability $\beta_f$
 (thus $\Sigma_f \alpha_f = 1$).
@@ -159,8 +160,8 @@ to aggregate both types of factors simultaneously:
 \begin{equation}\label{eq:B.xph}
   B_{\xph} = 1 - \sum_g \gamma_g \prod_f {(1 - \beta_{fg})}^{A\alpha_{fg}}
 \end{equation} where:
-$f$ denotes WPH factor(s);
-$g$ denotes BPH factor(s); and
+$f$ denotes WPH factor(s),
+$g$ denotes BPH factor(s), and
 $\gamma_g$ replaces $\alpha_f$ for BPH factors.
 Then, for example, if it is known or assumed that
 ``50\% condom use'' reflects 50\% condom use in 100\% of partnerships,
@@ -177,22 +178,22 @@ should be aggregated as BPH,%
   either approach to aggregating heterogeneity in $\beta$.}
 with $\gamma_g$ as the conditional prevalence of each stage/status~$g$ among infected partners.
 In fact, aggregating infection stage and treatment status is often deferred to
-the full incidence equation (see \sref{foi.prior.ptr}) using an equivalent form,
+the full force of infection equation (see \sref{foi.cla.ptr}) using an equivalent form,
 but where $\gamma_g$ is replaced by
 the unconditional prevalence of stage/status~$g$ among \emph{all} partners.
 %===================================================================================================
-\subsection{Aggregating Partnerships}\label{foi.prior.ptr}
-Although we considered between-partnership heterogeneity in \sref{foi.prior.xph},
+\subsection{Aggregating Partnerships}\label{foi.cla.ptr}
+Although we considered between-partnership heterogeneity in \sref{foi.cla.xph},
 the modelled per-partnership probability of transmission $B$
 still corresponds to a single average partnership.
 % SM: nice I like how you sequentially linked explanations...
 Some population groups may have multiple partners per unit time (usually year),
 possibly including different types of partnerships,
 or less than one partnership per year, on average.
-Thus, the second step in constructing the incidence equation is to
+Thus, the next step in constructing the force of infection equation is to
 aggregate transmission risk across these various partnerships / exposures \cite{Allard1990}.
 \par
-As in \sref{foi.prior.xph}, there are two main approaches to aggregating partnerships
+As in \sref{foi.cla.xph}, there are two main approaches to aggregating partnerships
 --- indeed having similar equations to \eqrefs{eq:B.wph}{eq:B.bph}:
 \begin{itemize}
   \item \textbf{Incidence Rate:}
@@ -208,13 +209,13 @@ As in \sref{foi.prior.xph}, there are two main approaches to aggregating partner
     \lambda_i^\ip = 1 - \prod_{pi'h'} {\left(1 - B_{pii'h'} \frac{{I}_{i'h'}}{N_{i'}}\right)}^{Q_{pii'} \Delta_t}
   \end{equation}
   % TODO: (?) describe why this looks like ~ wph even though partnerships are 'distinct'
-  % should *not* aggregate as if all partnerships are same i'h'
+  %       should *not* aggregate as if all partnerships are same i'h'
   % SM: I think would be worth doing, but not critical and would also be ok if we await reviewer to ask.
   %     but expect reviewer might ask...
 \end{itemize} where:
-$Q_{pii'}$ is the rate of type-$p$ partnership formation between groups $i$ and $i'$,%
+$Q_{pii'}$ is the rate of type-$p$ partnership change between groups $i$ and $i'$,%
 \footnote{This matrix $Q_{pii'}$ is often broken down into
-  an overall partnership formation rate $Q_{pi}$ and a mixing matrix $\rho_{pii'}$.}
+  an overall partnership change rate $Q_{pi}$ and a mixing matrix $\rho_{pii'}$.}
 $B_{pii'h'}$ is the average per-partnership probability of transmission
 from group/infection stage $i'h'$ to group $i'$ via partnership type $p$,
 and $I_{i'h'}/N_{i'}$ is the prevalence of infection stage $h'$ among group $i'$.
@@ -250,17 +251,16 @@ loss of susceptibles to infection over successive timesteps.
 While $\Delta_t = 1$ year may be chosen to match common reporting periods for sexual behaviour data,
 this choice remains mathematically arbitrary,
 and often coincides with ignoring partnership dynamics beyond 1 year,
-as discussed below in \sref{foi.prior.dur}.
-In conclusion, unless the period $\Delta_t$ can be matched to the numerical solver timestep,
+as discussed below in \sref{foi.cla.dur}.
+Thus, unless the period $\Delta_t$ can be matched to the numerical solver timestep,
 incidence rate \eqref{eq:foi.ir} should be preferred over incidence proportion \eqref{eq:foi.ip}.
-% TODO: (?) cite Diekmann2021
 %===================================================================================================
-\subsection{Revisiting Partnership Duration}\label{foi.prior.dur}
+\subsection{Revisiting Partnership Duration}\label{foi.cla.dur}
 A final decision in constructing the force of infection equation relates to parameterization.
 In \eqrefr{eq:B.n}{eq:foi.ip}, partnership durations $\delta$ are not explicitly modelled,
 but implied by the total numbers of sex acts per partnership $A$,
 and a presumed frequency of sex per partnership $F$, such that $A = F\delta$.
-By contrast, the partnership formation rate $Q$ is often directly informed by survey questions like
+By contrast, the partnership change rate $Q$ is often directly informed by survey questions like
 \shortquote{How many different people have you had sex with in the past 12 months?}
 As such, the lowest possible value among sexually active individuals
 could naively be taken as $Q = 1$ (per year).
@@ -279,15 +279,15 @@ are modelled as an average proportion throughout the partnership
 These dynamics are further explored in simulation experiments (\sref{foi.exp.model}).
 \par
 Lastly, we note that partnership duration $\delta$ is further related to
-the average partnership formation rate $Q$ and
+the average partnership change rate $Q$ and
 the average number of current partners $K$ by $Q = K/\delta$.
 Thus, an alternate force of infection parameterization could specify
 the number of current partners $K$ and the frequency of sex with each partner $F$.
 The overall rate of sex would be the same: $QA = KF$.
 In some ways, this $KF$ parameterization is more intuitive,
-and it will be useful in our new force of infection approach (\sref{foi.prop}).
+and it will be useful in our new force of infection approach (\sref{foi.epa}).
 %===================================================================================================
-\subsection{Limitations of Prior Approaches}\label{foi.prior.lims}
+\subsection{Limitations of Classic Approaches}\label{foi.cla.lims}
 The limitations of the above approaches to modelling HIV transmission via sexual partnerships,
 along with their implications for existing model-based evidence,
 can be summarized as follows (see also \cite{Rao2021}).
@@ -299,14 +299,15 @@ are described in \sref{sr.foi.alt}.
 the current HIV prevalence $I/N$ directly in the force of infection.
 Thus, newly infected individuals are modelled to be
 immediately at risk of onward transmission,
-including via the exact same partnership by which they were infected,
-albeit with a small absolute rate reduction due to the smaller susceptible population.
+including via the same partnership type by which they were infected
+(albeit with a small absolute rate reduction due to the smaller susceptible population),
+because infection and partnership change are modelled to occur simultaneously
+--- \ie ``instantaneous partnerships''.
 Similarly, individuals who recently transmitted to a given partner are also modelled to be
-at risk of transmitting (again) to the same partner.
-This modelling assumption acts to increase the modelled rate of transmission \vs reality,
-especially for longer partnerships.
-As a result, the contribution of longer partnerships to overall transmission could be overestimated,
-while the contribution of shorter partnerships could be underestimated.
+at risk of transmitting (again) via the same partnership type.
+In reality, HIV incidence and prevalence are not necessarily proportional, because
+some prevalent infections become ``trapped'' within partnerships following transmission,
+especially longer partnerships.
 %---------------------------------------------------------------------------------------------------
 \paragraph{Aggregating Past/Future Sex Acts}
 The instantaneous partnerships assumption is directly related to inert sex acts,
@@ -316,28 +317,28 @@ wherein additional sex acts cannot result in more infections.
 The prevailing solution to this issue is to
 define the per-partnership probability of transmission $B$ by
 aggregating competing risks from each sex act within a given partnership via \eqref{eq:B} et al.
-However, as described in \sref{foi.prior.dur}, this approach introduces a trade off between
+However, as described in \sref{foi.cla.dur}, this approach introduces a trade off between
 capturing the true proportion of inert sex acts in longer partnerships
 (using the true partnership duration~$\delta$)
-\vs capturing the true magnitude of early transmission within partnerships (using $\delta \le 1$).
+\vs capturing the true magnitude of early transmission within partnerships
+(using \eg $\delta \le 1$).
 These two options would then underestimate or overestimate
 the contribution of longer partnerships to overall transmission, respectively.
-Moreover, the sex acts aggregated within each partnership via \eqref{eq:B} et al.
+Moreover, the sex acts aggregated within each partnership via \eqrefr{eq:B}{eq:B.xph}.
 are almost always parameterized to reflect current conditions
 --- \ie HIV stage, treatment status, condom use, etc. ---
 even though such conditions evolve over the course of partnerships,
 especially longer partnerships.%
-\footnote{Again, we can see the connection to the instantaneous partnerships assumption.
-  This issue also parallels limitations of cross-sectional HIV risk factor analyses,
-  where risk factors are modelled as static,
-  but true risk accumulates via cumulative exposure to dynamic risk factors.}
+\footnote{This issue also parallels limitations of cross-sectional HIV risk factor analyses,
+  where risk factors are often implicitly modelled as fixed,
+  but true risk accumulates over time with cumulative exposure to dynamic risk factors.}
 The implications of aggregating these past/future sex acts are not immediately obvious,
-and likely depend on numerous factors and conditions.
+and likely depend on specific factors and conditions.
 %---------------------------------------------------------------------------------------------------
 \paragraph{Incidence Proportion}
 Risk from multiple partnerships is sometimes aggregated as
 incidence proportion $\lambda^\ip$ via \eqref{eq:foi.ip}.
-As noted in \sref{foi.prior.ptr}, this approach is not inherently wrong,
+As noted in \sref{foi.cla.ptr}, this approach is not inherently wrong,
 but the specified time period $\Delta_t = 1$ often is.
 This $\Delta_t$ should be matched to the timestep of the numerical solver,
 but $\Delta_t = 1$ year is often used,
@@ -346,7 +347,7 @@ Since $\lambda^\ip$ saturates at 1 --- similar to $B(A)$ in Figure~\ref{fig:bino
 transmission to higher risk groups is disproportionately reduced.
 %---------------------------------------------------------------------------------------------------
 \paragraph{Within \vs Between Partnership Heterogeneity}
-A final limitation of prior approaches is the apparent lack of distinction between
+A final limitation of classic approaches is the apparent lack of distinction between
 within- \vs between-partnership heterogeneity when computing
 the average per-partnership probability of transmission $B$.
 Both WPH and BPH --- \ie \eqrefs{eq:B.wph}{eq:B.bph} --- and combinations thereof, have been used

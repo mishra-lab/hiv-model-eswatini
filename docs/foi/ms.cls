@@ -35,6 +35,7 @@
   \expandafter\gdef\csname @#2\endcsname{#3}}
 \newcommand{\blind@metafield}[3][]{\open@metafield[#1]{#2}{\blind{#3}}}
 \renewcommand{\title}[2][]{%
+  \def\thetitle{#2}%
   \metafield{title}{#2}%
   \ifempty{#1}{}{\metafield[Short Title]{shorttitle}{#1}}
   \g@addto@macro{\meta@block}{\meta@part{Authors}{\blind{\@author}}\medskip}}
@@ -44,7 +45,8 @@
 % maketitle
 \renewcommand{\maketitle}{%
   \clearpage\setcounter{page}{1}%
-  \meta@block
+  \if@twocolumn\onecolumn\meta@block\twocolumn
+  \else\meta@block\fi
   \clearpage}
 % appendix - TODO: option for part vs section
 \let\xappendix\appendix
@@ -76,11 +78,10 @@
   natbib=true,
   style=\ms@bibstyle,
   sorting=none,
-  url=true,
-  doi=false,
   isbn=false,
   date=year,
 ]{biblatex}
+\AtEveryBibitem{\iffieldundef{doi}{}{\clearfield{url}}}
 % helpers
 \renewcommand{\paragraph}[1]{\par\textbf{#1}\hskip.5em}
 \newcommand{\ifempty}[3]{\if\relax\detokenize{#1}\relax#2\else#3\fi}

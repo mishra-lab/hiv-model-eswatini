@@ -1,4 +1,4 @@
-\section{Proposed Approach: Effective Partnerships Adjustment}\label{foi.prop}
+\section{Proposed Approach: Effective Partnerships Adjustment}\label{foi.epa}
 An approach to modelling HIV transmission via sexual partnerships
 that addresses the above limitations
 while remaining within the traditional compartmental framework would be useful.
@@ -9,81 +9,89 @@ That is, this approach overcomes
 the main limitations of prior approaches described above,
 without changing to a pair-based or individual-based modelling framework \cite{Rao2021}.
 %===================================================================================================
-\subsection{Conceptual Development}\label{foi.prop.concept}
+\subsection{Conceptual Development}\label{foi.epa.concept}
 % SM: LOVE this section
 % JK: thanks!
-A core challenge of modelling HIV transmission via sexual partnerships is
-to account for inert sex acts.
-Any partnership where transmission has already occurred
+As noted above, a core challenge of modelling HIV transmission via sexual partnerships
+is to account for inert sex acts.
+Any post-transmission partnership (where transmission has already occurred)
 is seroconcordant and thus ``transmission ineffective'',
-and so should be removed from the force of infection.%
-\footnote{An illustrative scenario to highlight this issue is given in \sref{sr.foi.toy}.}
+and so should be removed from the force of infection.
+An illustrative scenario to highlight this issue is given in \sref{sr.foi.toy}.
 Our fundamental insights is that:
 in a compartmental (non-pair-based) model,
-these partnerships can be tracked as proportions of individuals, namely:
-all individuals who recently acquired infection \emph{and}
-all individuals who recently transmitted infection.
-Here, we use ``recently'' to mean ``before individuals change partners''.
+these post-transmission partnerships can be tracked as proportions of individuals, namely:
+all individuals who acquired infection \emph{and}
+all individuals who transmitted infection,
+but have not yet changed partners.
 If some individuals have multiple concurrent partners,
 then these individuals should not be removed entirely,
 but their numbers of ``effective partnerships'' should be reduced by 1.
 If multiple types of partnerships are considered,
-then only the partnership type involved in the transmission should be reduced.
+then only the partnership type involved in transmission should be reduced.
 This adjustment to ``effective partnerships'' can then be applied
 until these individuals change partners
 % TODO: (*) but part of partnership has already passed, so delta_new < delta_total
+%       update: now noted in foi.epa.lim
 --- at a rate inversely related to the partnership duration: $\delta^{-1}$.
 However, during this period, these individuals can/should still be modelled
 to progress as usual through different stages of infection, treatment, etc.
 \par
 Using this conceptual basis,
 we propose a new stratification of the modelled infected population, denoted $\p$.
-The stratum $\p = 0$ corresponds to no recent transmission,
+The base stratum $\p = 0$ corresponds to no within-partnership transmission,
 or all ``new'' (potentially serodiscordant) partnerships.
-Other strata $\p > 0$ correspond to recent transmission via (to or from) partnership type $\p$.
-Figure~\ref{fig:model.hiv.p} illustrates the new stratification
-together with with an existing HIV infection stratification (Figure~\ref{fig:model.hiv}).
+% JK: I considered adding something here about how
+%     these partnerships include SS, SI, and II combinations,
+%     formed by chance (and possibly influenced by serosorting)
+%     but I opted not to avoid distracting from the text flow
+Other strata $\p > 0$ then correspond to post-transmission partnerships of type $\p$.
+Figure~\ref{fig:model.hp} illustrates the new stratification
+together with a representative multi-stage infection stratification.
 Following infection, all individuals enter a stratum $\p > 0$
 corresponding to the partnership type $p$ by which they were infected.
 Thus, the rate of entry to this stratum among susceptibles is defined by
 the force of infection without aggregating across partnership types: $\lambda_{p}$.
 Individuals may then transition from $\p > 0$ to $\p = 0$
-upon forming a new partnership, at a rate $\delta_p^{-1}$.
+upon changing partnerships, at a rate $\delta_p^{-1}$
+(this rate is an approximation, as discussed below in \sref{foi.epa.lim}).
 Finally, individuals may re-enter any stratum $\p > 0$
 if they transmit infection via partnership type $p$.
 We denote the corresponding rate as $\lambda'_{p}$,
 representing the per-person rate of \emph{transmission},
 not \emph{acquisition} as in $\lambda_{p}$.
-This rate $\lambda'_{p}$ is not defined or needed in prior approaches (\sref{foi.prior})
-but we develop the necessary equations below in \sref{foi.prop.eq}.
-The issue of multiple concurrent post-transmission partnerships is discussed in \sref{foi.prop.mp}.
+This rate $\lambda'_{p}$ is not defined or needed in classic approaches (\sref{foi.cla})
+but we develop the necessary equations below in \sref{foi.epa.eq}.
+The issue of multiple concurrent post-transmission partnerships is discussed in \sref{foi.epa.mp}.
 \begin{figure}
-  \centering\includegraphics[scale=1]{model.hiv.p}
-  \caption{Modelled states and transitions related to HIV infection,
-    and a new stratification $\p$ to track
-    the proportions of individuals in partnerships where transmission already occurred}
-  \label{fig:model.hiv.p}
+  \centering\includegraphics[scale=1]{model.hp}
+  % JK: revised this figure to more clearly show the multiple partnership-type-specific flows
+  \caption{Modelled states in the effective partnerships adjustment (EPA) approach:
+    stages of infection and a new stratification $\p$ to track
+    the proportions of individuals in post-transmission partnerships of each type}
+  \label{fig:model.hp}
   \floatfoot{
     $S$: susceptible;
-    $I_{h}$: infectious in stage $h$;
-    $p$: partnership type;
+    $I_{h,\p}$: infectious in stage $h$ and partnership state $\p$;
     $\p$: new stratification, where
-      $\p = 0$ reflects no recent transmission (all new partnerships), and
-      $\p > 0$ reflects recent transmission via a type-$p$ partnership;
+      % JK: I don't want to call these "pre-transmission" since only some are SI
+      $\p = 0$ reflects no within-partnership transmission (all ``new'' partners), and
+      $\p > 0$ reflects post-transmission type-$p$ partnerships;
+    $p$: partnership type;
     $\lambda$: force of infection per susceptible;
     $\lambda'$: force of infection per infectious;
     $\eta$: rate of progression between infection stages;
     $\delta$: partnership duration.}
 \end{figure}
 %===================================================================================================
-\subsection{Equations}\label{foi.prop.eq}
+\subsection{Equations}\label{foi.epa.eq}
 Since partnership duration is now considered separately and explicitly,
 we need not define any per-partnership probability of transmission $B$.
 Rather, we define the force of infection to directly include
 the frequency of sex per partnership $F$ and probability of transmission per sex act $\beta$.
-However, the mixing is slightly more complicated than before,
-since the number of ``effective partnerships'' depends on infection status.
-In addition, these partnerships are now defined as numbers of current partners~$K$,
+However, mixing is slightly more complicated than before,
+since we need to account for the number of ``effective partnerships''.
+In addition, we focus on the numbers of current partners~$K$,
 rather than rates of partnership formation~$Q$.
 \par
 Let $M_{pii'}$ be the total (population-level, not per-person)
@@ -105,13 +113,15 @@ and likewise for individuals in infection stage $h$ as:
   M_{I,pih} = I_{ih,\p=p} (K_{pi}-1) + \sum\nolimits_{\p \ne p} I_{ih\p}\,K_{pi}
 \end{equation}
 This \eqref{eq:M.I} is the key equation whereby
-the  numbers of ``effective type-$p$ partnerships'' among
+the numbers of ``effective type-$p$ partnerships'' among
 individuals in stratum $\p$ are reduced by 1.
-This reduction is then propagated through the mixing patterns when defining $M_{pii'}$.
+The implications for mixing among risk groups
+are discussed below in \sref{foi.epa.lim}.
+% JK: changed the sentence above.
 % TODO: (*) double-check that this reduction should be propagated through the mixing patterns
 % SM: not sure I follow what this means re: propogated through the mixing patterns?
 %     i think we mean the effective reduction is propogated (like herd effects essentially?)
-%     but that the actual partnersips are not influenced by whether transmissions occurred or not
+%     but that the actual partnerships are not influenced by whether transmissions occurred or not
 %     (i.e. we assume no behavoiur change following transmission?)
 % JK: Damn it, you're right :) That is, the current implementation does in fact
 %     induce mixing changes due to transmission. I had convinced myself it didn't
@@ -120,35 +130,38 @@ This reduction is then propagated through the mixing patterns when defining $M_{
 %     global current partners matrix M_{pii'} non-randomly.
 %     I think it may be a simple fix, so I will try to think more addition
 %     update to this section and maybe we can discuss how to proceed.
+% JK: Update: It would not be a simple fix ...
+%     However, I added section {foi.epa.lim} below to discuss the issue more transparently.
 Next, we define the total (population-level, not per-person) rate of transmission
 from group $i'$ and infection stage $h'$ to group $i$ via type-$p$ partnerships as:
 \begin{equation}
   \Lambda_{pii'h'} = F_p \beta_{pii'h'} M_{pii'}
   \left(\frac{M_{S,pi}}{M_{pi}}\right)
   \left(\frac{M_{I,pi'h'}}{M_{pi'}}\right)
+  \label{eq:foi.ijh}
 \end{equation}
 where the two fractions represent the proportions of all type-$p$ partnerships $M_{pii'}$
 that are formed between susceptible individuals from group $i$ ($M_{S,pi}$)
 and infectious individuals in group/infection stage $i'h'$ ($M_{I,pi'h'}$).
 The per-person transmission rates to group $i$, and from group $i'h'$
-(Figure~\ref{fig:model.hiv.p}) can then be defined as:
+(Figure~\ref{fig:model.hp}) can then be defined as:
 \begin{alignat}{1}
-  \lambda_{pi} &= \sum_{i'h'} \Lambda_{pii'h'}\,{S_{i}}^{-1} \label{eq:foi.i} \\
-  \lambda'_{pi'h'} &= \sum_{i} \Lambda_{pii'h'}\,{I_{i'h'}}^{-1} \label{eq:foi.jh}
+  \lambda_{pi} &= \sum_{i'h'} \frac{\Lambda_{pii'h'}}{S_{i}} \label{eq:foi.i} \\
+  \lambda'_{pi'h'} &= \sum_{i} \frac{\Lambda_{pii'h'}}{I_{i'h'}} \label{eq:foi.jh}
 \end{alignat}
 For the purposes of solving the model,
 we can skip division by $S_{i}$ and $I_{i'h'}$ in \eqrefs{eq:foi.i}{eq:foi.jh},
 since $\lambda'_{pi}$ and $\lambda'_{pi'h'}$ are immediately multiplied by $S_{i}$ and $I_{i'h'}$,
 respectively, in the system of differential equations
---- \ie we need total, not per-person, rates of transmission.
+--- \ie we need total, not per-person, rates of transmission anyway.
 \par
 Finally, and to reiterate from above, infected individuals in stratum $I_{ih\p}$
 are assumed to form new partnerships at a rate $\delta_p^{-1}$,
 and thereby transition to stratum $I_{ih\p_0}$ (``all new partners''); and
 otherwise transition between infection stages, cascade of care, activity groups, etc. as usual,
-as illustrated in Figure~\ref{fig:model.hiv.p}.
+as illustrated in Figure~\ref{fig:model.hp}.
 %===================================================================================================
-\subsection{Transmission via Multiple Partnerships}\label{foi.prop.mp}
+\subsection{Transmission via Multiple Partnerships}\label{foi.epa.mp}
 In the proposed EPA approach,
 we do not explicitly model the proportions of infected individuals
 who recently acquired and/or transmitted infection via
@@ -188,8 +201,46 @@ because in \eqref{eq:M.I}, $M_{I,pih}$ approaches zero as $I_{ih\p}$ approaches 
 --- i.e. all type-$p$ partnerships become seroconcordant-infected,
 and no more transmission can occur via these partnerships until partners change.
 %===================================================================================================
-\subsection{Transmission-Driven Seroconcordance}\label{foi.prop.tdsc}
-Another benefit of the proposed approach is that
+\subsection{Limitations}\label{foi.epa.lim}
+There are two key limitations of the EPA approach, concerning
+partnership durations and mixing between risk groups.
+First, the mean duration of type-$p$ partnerships $\delta_p$
+actually defines an upper bound on the appropriate duration in stratum $\p > 0$,
+because transmission does not occur immediately within a given partnership.
+However, modelling the expected timing of transmission within the partnership,
+\eg as a proportion of the total partnership duration $\delta_p$,
+requires the same aggregation over past/future sex acts we sought to avoid.
+Instead, here $\delta_p$ can be conceptualized and parameterized as
+the mean time between transmission and partnership change.
+% JK: This glosses over the fact that transmission timing within partnerships
+%     could also change with calendar time due to
+%     changing prevalence of acute HIV, ART, condom use, etc.
+%     but at least we are clear about the limitation, so it can maybe be addressed in future.
+Second, while the proposed stratification $\p$ allows us to track
+the fraction of type-$p$ partnerships among individuals in risk group $i$
+where transmission has already occurred,
+we do \emph{not} track the partners' risk groups or health statuses $i'h'$.
+To do so, we would need more stratifications ``\,$\bar{i},\bar{h}$\,'', analogous to $\p$.
+This is similar to the challenge of specifying
+all possible combinations of partnership states in pair-based models \cite{Kretzschmar2017}.
+Thus, we lose information on which specific risk group / health status combinations ($i,i'h'$)
+experienced transmission via partnership type $p$
+--- specifically when summing across $i$ and $i'h'$ in \eqrefs{eq:foi.i}{eq:foi.jh}.
+Instead, the missing partnerships are distributed proportionally with respect to $i,i'h'$.
+% JK: Does this (above) need more explanation?
+%     Perhaps we should account for relative rates of transmission by risk group / health state
+%     i.e. weight the missing partnerships by beta in addition to mixing (M)
+%     I've struggled to understand exactly what the implications would be,
+%     but I think it may overestimate transmission where "beta" is large
+%     (e.g. acute infection, risk groups with higher STI co-infection)
+%     because partnerships where transmission occurs quickly due to large beta
+%     only contribute to an overall effective partnership reduction,
+%     not a reduction among those large-beta partnerships specifically
+%     However, this is only a problem for differential risk by risk group / infection stage
+% TODO: (*) test this later with toy pair-based model
+%===================================================================================================
+\subsection{Transmission-Driven Seroconcordance}\label{foi.epa.tdsc}
+A final benefit of the EPA approach is that
 we can quantify the proportion of partnerships that are seroconcordant
 due to prior transmission within the partnership.
 We call these partnerships ``transmission-driven seroconcordant''
@@ -198,7 +249,7 @@ by chance or due to serosorting \cite{Purcell2017,Kim2020}
 among two previously infected individuals.
 For this proportion,
 the numerator is the population size of stratum $\p=p$, while
-the denominator is the total number of type-$p$ partnerships among
+the denominator could be the total number of type-$p$ partnerships among
 (a) all individuals, or (b) infected individuals only:
 \begin{equation}\label{eq:tdsc}
   \textsc{tdsc}_{p*} = \frac{I_{*,\p=p}}{K_{p*} \sum_{\p} X_{*\p}}
@@ -212,7 +263,7 @@ where $*$ could specify any subset of the population
 defined by modelled strata --- \eg sex, activity group, HIV state, etc.
 While denominator (a) may be interesting conceptually,
 denominator (b) can be more directly interpreted as
-a relative reduction in onward transmission risk among infected individuals
+an approximate relative reduction in onward transmission risk among infected individuals
 due to infections ``trapped'' within partnerships.
 The actual total reduction would be weighted by
 the probability of transmission per sex act, sex frequency, etc.

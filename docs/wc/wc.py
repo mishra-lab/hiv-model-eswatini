@@ -3,19 +3,18 @@ import os,sys,re
 igs = [
   '(?<!\\\\)%.*',
   '\\\\(par|item)\\s',
-  # '\\s*?\\\\cite\{.*?\}',
-  # '\\\\input\{.*?\}',
   '\\\\label\{.*?\}',
   '\\\\(begin|end)\{(enumerate|itemize)\}',
 ]
 envs = [
   re.compile('\\s*?\\\\begin\{'+env+'\}(.*?)\\\\end\{'+env+'\}',re.DOTALL)
   for env in ['table','figure','equation','alignat']
-]
+] + [re.compile('\\s*?\\\\footnote\{.*?\}',re.DOTALL)]
 reps = [
   ('~', ' '),
   ('(``|\'\')', '"'),
   ('\\$(.*?)\\$', '\\1'),
+  ('\\n\\\\par\\n','\n\n'),
   ('\\\\times', 'x'),
   ('\\\\emph\{(.*?)\}', '\\1'),
   ('\\\\text..\{(.*?)\}', '\\1'),
@@ -26,7 +25,7 @@ reps = [
   ('\\\\href\{.*?\}\{(.*?)\}', '\\1'),
 ]
 # main
-def wc(label,files,clean=True):
+def wc(label,files,clean=False):
   # load
   text = ''
   for file in files:
@@ -39,9 +38,9 @@ def wc(label,files,clean=True):
   # output
   with open('text.tmp','w') as f:
     f.write(text)
-  os.system('echo -n \ '+label+':\ && wc -w text.tmp | cut -d " " -f1')
+  os.system('wc -w < text.tmp | tr -d "\n" && echo :\ '+label)
   if clean:
     os.system('rm text.tmp')
 
-wc(' abs',[sys.argv[1]])
-wc('body',sys.argv[2:])
+for f in sys.argv[1:]:
+  wc(f,f.split(','))
