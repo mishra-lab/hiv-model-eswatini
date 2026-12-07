@@ -38,6 +38,20 @@ def maxBratio(R0=.5,Rmin=.001,Rmax=100,beta=.0034,log=True):
     '\nB_bph = {:.4f}\nB_wph = {:.4f}'.format(Bb(*xopt,beta),Bw(*xopt,beta)))
   return (*xopt,-M.fun)
 
+L = dict(
+  A     = '$A$: Total sex acts per partnership',
+  F     = '$F$: Sex frequency in partnership',
+  dur   = '$\\delta$: True partnership duration',
+  alpha = '$\\alpha$: Proportion of sex acts affected',
+  Rf    = '$R$: Relative $\\beta$ given factor',
+  b1    = '$\\beta^\\prime_1 = \\frac{1-{(1-\\beta)}^{F}}{F}$',
+  bdur  = '$\\beta^\\prime_\\delta = \\frac{1-{(1-\\beta)}^{F\\delta}}{F\\delta}$',
+  Rb    = 'Ratio $\\beta^\\prime_1 \\,/\\, \\beta^\\prime_\\delta$',
+  Bwph  = '$B_{WPH} = 1 - \\prod_f~{(1 - R_f\\,\\beta)}^{\\,A\\,\\alpha_f}$',
+  Bbph  = '$B_{BPH} = 1 - \\sum_f~\\alpha_f\\,{(1 - R_f\\,\\beta)}^{\\,A}$',
+  RB    = 'Ratio $B_{WPH}~/~B_{BPH}$',
+)
+
 def labs(x,y,t=None):
   plt.xlabel(x)
   plt.ylabel(y)
@@ -50,13 +64,11 @@ def sca(ah):
 
 def contour(*args,**kwds):
   # https://stackoverflow.com/questions/8263769
-  h = plt.contourf(*args,**kwds)
-  for c in h.collections:
-    c.set_edgecolor('face')
+  h = plt.contourf(*args,**kwds).set(edgecolor='face')
 
 def maxplot():
   fh,ah = plt.subplots(1,1,figsize=(6,4))
-  cm = plt.cm.get_cmap('viridis',10); cf = '#cccccc'
+  cm = plt.get_cmap('viridis',10); cf = '#cccccc'
   Rv = np.round(np.arange(-2,2.02,.02),3)
   for f in (1,0.5,2):
     x0 = 3*[np.nan]
@@ -74,10 +86,11 @@ def maxplot():
         kwds = dict(color=cf)
       plt.semilogx((x0[1],x1[1]),(x0[2],x1[2]),**kwds)
       x0 = x1
-  labs('A','$\\alpha$')
+  labs(L['A'],L['alpha'])
   plt.ylim((0,1))
   plt.xticks(*2*[[10,100,1000,10000]])
-  plt.colorbar(plt.cm.ScalarMappable(cmap=cm,norm=mpl.colors.Normalize(1,1.5)),extend='max')
+  plt.colorbar(plt.cm.ScalarMappable(cmap=cm,norm=mpl.colors.Normalize(1,1.5)),
+    ax=ah,extend='max',label=L['RB'])
   plt.tight_layout()
   plt.savefig('B.xph.max.pdf')
 
@@ -94,29 +107,26 @@ def surface_xph():
   plotBb = lambda M1,M2,MR,MA,Ma: contour(M1,M2,np.log10(Bb(10**MR,10**MA,Ma)),levels=LB,extend='min',cmap='inferno')
   plotRB = lambda M1,M2,MR,MA,Ma: contour(M1,M2,Bratio(10**MR,10**MA,Ma),      levels=LR,extend='max',cmap='viridis')
   fh,ah = plt.subplots(5,3,figsize=(9,13),gridspec_kw=dict(height_ratios=[1,1,1,1,.1]))
-  tex = dict(BR = '$B_{WPH}~/~B_{BPH}$',
-    Bwph = '$B_{WPH} = 1 - \\prod_f~{(1 - R_f\\,\\beta)}^{\\,A\\,\\alpha_f}$',
-    Bbph = '$B_{BPH} = 1 - \\sum_f~\\alpha_f\\,{(1 - R_f\\,\\beta)}^{\\,A}$')
   # R vs a
   Ma,MR = np.meshgrid(a,R); MA = 1.5
-  sca(ah[0][0]); plotBw(Ma,MR,MR,MA,Ma); Rticks(); labs('$\\alpha$','$R,\\alpha~(A = 32)$\n\n$R$',tex['Bwph']+'\n')
-  sca(ah[0][1]); plotBb(Ma,MR,MR,MA,Ma); Rticks(); labs('$\\alpha$',None,tex['Bbph']+'\n')
-  sca(ah[0][2]); plotRB(Ma,MR,MR,MA,Ma); Rticks(); labs('$\\alpha$',None,tex['BR']+'\n')
+  sca(ah[0][0]); plotBw(Ma,MR,MR,MA,Ma); Rticks(); labs(L['alpha'],'$R,\\alpha~(A = 32)$\n\n'+L['Rf'],L['Bwph']+'\n')
+  sca(ah[0][1]); plotBb(Ma,MR,MR,MA,Ma); Rticks(); labs(L['alpha'],None,                              L['Bbph']+'\n')
+  sca(ah[0][2]); plotRB(Ma,MR,MR,MA,Ma); Rticks(); labs(L['alpha'],None,                              L['RB']  +'\n')
   # R vs A
   MA,MR = np.meshgrid(A,R); Ma = 0.5
-  sca(ah[1][0]); plotBw(MA,MR,MR,MA,Ma); Rticks(); Aticks(); labs('$A$','$R,A~(\\alpha = 0.5)$\n\n$R$')
-  sca(ah[1][1]); plotBb(MA,MR,MR,MA,Ma); Rticks(); Aticks(); labs('$A$',None)
-  sca(ah[1][2]); plotRB(MA,MR,MR,MA,Ma); Rticks(); Aticks(); labs('$A$',None)
+  sca(ah[1][0]); plotBw(MA,MR,MR,MA,Ma); Rticks(); Aticks(); labs(L['A'],'$R,A~(\\alpha = 0.5)$\n\n'+L['Rf'])
+  sca(ah[1][1]); plotBb(MA,MR,MR,MA,Ma); Rticks(); Aticks(); labs(L['A'],None)
+  sca(ah[1][2]); plotRB(MA,MR,MR,MA,Ma); Rticks(); Aticks(); labs(L['A'],None)
   # A vs a (R<1)
   MA,Ma = np.meshgrid(A,a); MR = np.log10(.1)
-  sca(ah[2][0]); plotBw(MA,Ma,MR,MA,Ma); Aticks(); labs('$A$','$\\alpha,A~(R = 0.1)$\n\n$\\alpha$')
-  sca(ah[2][1]); plotBb(MA,Ma,MR,MA,Ma); Aticks(); labs('$A$',None)
-  sca(ah[2][2]); plotRB(MA,Ma,MR,MA,Ma); Aticks(); labs('$A$',None)
+  sca(ah[2][0]); plotBw(MA,Ma,MR,MA,Ma); Aticks(); labs(L['A'],'$\\alpha,A~(R = 0.1)$\n\n'+L['alpha'])
+  sca(ah[2][1]); plotBb(MA,Ma,MR,MA,Ma); Aticks(); labs(L['A'],None)
+  sca(ah[2][2]); plotRB(MA,Ma,MR,MA,Ma); Aticks(); labs(L['A'],None)
   # A vs a (R > 1)
   MA,Ma = np.meshgrid(A,a); MR = np.log10(5)
-  sca(ah[3][0]); plotBw(MA,Ma,MR,MA,Ma); Aticks(); labs('$A$','$\\alpha,A~(R = 5)$\n\n$\\alpha$')
-  sca(ah[3][1]); plotBb(MA,Ma,MR,MA,Ma); Aticks(); labs('$A$',None); aB = plt.gca()
-  sca(ah[3][2]); plotRB(MA,Ma,MR,MA,Ma); Aticks(); labs('$A$',None); aR = plt.gca()
+  sca(ah[3][0]); plotBw(MA,Ma,MR,MA,Ma); Aticks(); labs(L['A'],'$\\alpha,A~(R = 5)$\n\n'+L['alpha'])
+  sca(ah[3][1]); plotBb(MA,Ma,MR,MA,Ma); Aticks(); labs(L['A'],None); aB = plt.gca()
+  sca(ah[3][2]); plotRB(MA,Ma,MR,MA,Ma); Aticks(); labs(L['A'],None); aR = plt.gca()
   # clean up
   plt.tight_layout()
   plt.sca(aR); plt.colorbar(orientation='horizontal',cax=ah[4][2]);
@@ -145,9 +155,9 @@ def surface_dur():
   sca(ah[0][0]); contour(np.log10(MA),Md,Bf,levels=LB,cmap='inferno')
   sca(ah[0][1]); contour(np.log10(MA),Md,Bd,levels=LB,cmap='inferno'); aB = plt.gca()
   sca(ah[0][2]); contour(np.log10(MA),Md,RB,levels=LR,extend='max',cmap='viridis'); aR = plt.gca()
-  sca(ah[0][0]); deco('$F$','$\\delta$','$\\beta^\\prime_1 = \\frac{1-{(1-\\beta)}^{F}}{F}$\n');
-  sca(ah[0][1]); deco('$F$','','$\\beta^\\prime_\\delta = \\frac{1-{(1-\\beta)}^{F\\delta}}{F\\delta}$\n');
-  sca(ah[0][2]); deco('$F$','','$\\beta^\\prime_1 \\,/\\, \\beta^\\prime_\\delta$\n');
+  sca(ah[0][0]); deco(L['F'],L['dur'],L['b1']  +'\n');
+  sca(ah[0][1]); deco(L['F'],'',      L['bdur']+'\n');
+  sca(ah[0][2]); deco(L['F'],'',      L['Rb']  +'\n');
   plt.tight_layout()
   plt.sca(aB); plt.colorbar(orientation='horizontal',cax=ah[1][0])
   plt.sca(aR); plt.colorbar(orientation='horizontal',cax=ah[1][2],ticks=LR[::2]).ax.set_xticklabels(2**LR[::2])
