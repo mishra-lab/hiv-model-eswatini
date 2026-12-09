@@ -188,9 +188,9 @@ This assumption is evidently worse for longer partnerships.
 This section presents supplementary results of Eswatini model calibration
 under the 4 force of infection approaches explored in \sref{foi.exp.model}:
 Effective Partnerships Reduction (\epa),
-Instantaneous Rate-Duration (\ird),
-Instantaneous Rate-1-Year (\iry), and
-Instantaneous Proportion-1-Year (\ipy).
+Classic Rate-Duration (\ird),
+Classic Rate-1-Year (\iry), and
+Classic Proportion-1-Year (\ipy).
 \par
 Figure~\ref{fig:ll.hist.foi} illustrates
 the distributions of log likelihoods for 1000 model fits under each approach, while
@@ -240,7 +240,7 @@ as expected (see \sref{foi.exp.mod.dyn}).
       \fffoi; \fffit; \ffribbon; \ffpbar.}
   \end{figure}}
 \par
-Finally, Figure~\ref{fig:foi.wiw.ptr} illustrates
+Figure~\ref{fig:foi.wiw.ptr} illustrates
 the proportions of modelled yearly HIV infections
 transmitted via different partnership types under each approach, with
 equal parameters (calibrated under \epa, top row) and
@@ -253,4 +253,28 @@ approach-specific parameters (recalibrated, bottom row).
     with equal \vs approach-specific parameters (vertical facets)}
   \label{fig:foi.wiw.ptr}
   \floatfoot{\fffoi; \ffwiw.}
+\end{figure}
+\FloatBarrier % TEMP
+%===================================================================================================
+\subsection{Transmission-Driven Seroconcordance}\label{sr.foi.tdsc}
+Figure~\ref{fig:fit.tdsc.foi} illustrates the modelled
+transmission-driven seroconcordance (TDSC) proportion for each partnership type
+among infected individuals --- \ie using denominator (b) from \sref{foi.epa.tdsc}.
+This model output is only possible under the \epa approach, and reflects
+the relative reduction in onward transmission risk among infected individuals
+due to infections trapped within partnerships.
+The TDSC proportion increases rapidly for all partnership types during epidemic growth,
+but later declines alongside HIV incidence.
+% TODO: (?) % TDSC is related to: incidence (convolve) ptr duration distribution
+The TDSC proportion tends to be higher for
+longer partnerships (\eg main/spousal \vs other types) and for
+partnership types with lower concurrency (\eg casual \vs sex work).
+Since the TDSC proportion varies across time, partnership types, and risk groups,
+it may be challenging to define a simplified incidence adjustment
+to account for trapped infections in existing transmission models.
+\begin{figure}
+  \centering\includegraphics[scale=\fitscale]{fit.tdsc.base.all}
+  \caption{Modelled transmission-driven seroconcordance within different partnership types}
+  \label{fig:fit.tdsc.foi}
+  \floatfoot{\fffit; \ffribbon.}
 \end{figure}

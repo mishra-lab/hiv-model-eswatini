@@ -1,0 +1,38 @@
+\begin{tabular}{p{.53\linewidth}p{.42\linewidth}}
+  \toprule
+  \textbf{Model Assumption} & \textbf{Reality}
+\\\midrule
+  \emph{Instantaneous Partnerships:}
+  Individuals who recently acquired or transmitted infection
+  are immediately at risk of onward transmission
+  via the same partnership type by which they were infected
+& HIV incidence and prevalence are not directly proportional
+  due to some prevalent infections being ``trapped'' in longer partnerships
+\\\midrule
+  \emph{Aggregating Sex Acts:}
+  Using \eqrefr{eq:B.wph}{eq:B.bph} to define
+  an average probability of transmission per partnership implicitly assumes
+  that heterogeneity in sex acts is either within- or between-partnerships, and
+  that present conditions (\eg levels of condom use, partner's infection stage)
+  remain fixed for the past/future partnership duration
+& Transmission risk per sex act likely varies both within and between partnerships,
+  particularly for longer partnerships and during periods of rapid intervention scale-up
+\\\midrule
+  \emph{Incidence Proportion:}
+  If using \eqref{eq:foi.ip},
+  competing risks across multiple partnerships are aggregated to produce
+  a probability of acquisition over a given time period $\Delta_t$, usually 1 year
+& Unless $\Delta_t$ is matched to the model timestep,
+  this approach ``double-counts'' competing risks
+  already captured via loss of susceptibles over successive timesteps,
+  disproportionately lowering incidence among higher risk groups
+\\\midrule
+  \emph{1-Year Partnerships:}
+  Many model parameterizations effectively imply that
+  all individuals change partners, even main/spousal partners,
+  at least once per year, on average
+& Some partnership types often last much longer than 1 year,
+  trapping HIV infections transmitted therein
+\\\bottomrule
+\end{tabular}
+\vskip-6mm % HACK

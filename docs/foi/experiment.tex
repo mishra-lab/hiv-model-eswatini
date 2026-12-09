@@ -10,14 +10,14 @@ Specifically:
 the calculated per-partnership probability of transmission $B$ differs under assumptions of:
 within- \vs between-partnership heterogeneity in the per-act probability of transmission $\beta$,
 and 1-year \vs complete partnership durations $\delta$.
-Then, \sref{foi.exp.model} explores differences in key transmission model outputs
+Then, \sref{foi.exp.model} explores differences in transmission model outputs
 among the force of infection equations from \sref{foi.cla}~and~\ref{foi.epa}.
-In many transmission models,
-a justification for choosing each specific approach is rarely given \cite{Knight2022sr}.
+In many transmission models, a justification for choosing
+a specific force of infection approach is rarely given \cite{Knight2022sr}.
 % SM: could cite your review paper or Rao paper?
 % JK: yes, thanks - done!
-Thus, to support future use and justification for selecting a given approach,
-this section aims to illustrate potential implications of these choices.
+Thus, this section aims to illustrate potential implications of these choices,
+to support future use and justification for selecting a given approach.
 % SM: in many ways an implication of your work is to support/inform rationale for model selection :)
 %     I think that is what you were trying to tell me when we discussed the conclusion of the abstract!
 % JK: Yes, I will include some concrete recommendations about this in the discussion
@@ -31,6 +31,7 @@ within-partnership heterogeneity (WPH) \vs between-partnership heterogeneity (BP
 As shown in \sref{sr.foi.proof}, $B_{\wph} \ge B_{\bph}$.
 Here we explore under what conditions the ratio $B_{\wph}~/~B_{\bph}$ is maximized
 --- \ie when does the choice of approach matter most.
+\par
 For simplicity, we considered a single illustrative factor
 affecting $\alpha \in [0,1]$ proportion of sex acts ($1-\alpha$ are unaffected),
 with relative probability of transmission $R \in [0.01,10]$.
@@ -55,12 +56,11 @@ as a representative value for HIV \cite{Boily2009}.
 \end{figure}
 \begin{figure}
   \centering\includegraphics[scale=.6]{B.xph.max}
-  \caption{Parameter values $(\alpha,A)$ which maximize the difference between
+  \caption{Parameter values $(\alpha,A)$ which maximize the ratio between
     the average per-partnership probability of transmission
     given within- \vs between-partnership heterogeneity}
   \label{fig:B.xph.max}
   \floatfoot{
-    $B_{\wph}~/~B_{\bph}$: line colour;
     $\beta = 0.34\%$: probability of transmission per sex act (fixed) \cite{Boily2009};
     $A$: total sex acts per partnership (log scale);
     $\alpha$: proportion of sex acts affected by factor (linear scale);
@@ -68,7 +68,7 @@ as a representative value for HIV \cite{Boily2009}.
     gray lines denote equivalent contours for $2\beta$~and~$\frac12\beta$.}
 \end{figure}
 Figure~\ref{fig:B.xph.surf} illustrates four 2-dimensional cross sections of $B(R,\alpha,A)$
-under WPH \vs BPH, and the ratio $B_{\wph} / B_{\bph}$;
+under WPH \vs BPH, and the ratio $B_{\wph} / B_{\bph}$ ---
 the cross sections were at: $A = 32$, $\alpha = 0.5$, $R = 0.1$, and $R = 5$.
 Based on these results, the difference between approaches can be summarized as:
 negligible for $A < 10$, and small for $A < 100$;
@@ -82,11 +82,12 @@ $\alpha \rightarrow 1, A \rightarrow \infty$ as $R \rightarrow 0$, and
 $\alpha \rightarrow 0, A \rightarrow 0$ as $R \rightarrow \infty$.
 The curve is sigmoidal for log-transformed $A$,
 and shifts left with increasing $\beta$.
-We did not derive an analytical expression, but it should be possible to do so.
-In the context of HIV, the difference between approaches would be
+We did not derive an analytical expression for this curve,
+but it should be possible to do so.
+In the context of HIV, the difference between approaches would thus be
 larger for protective factors (\eg condoms)
-affecting most of a large number of sex acts ($\alpha > 1000$);
-and likewise larger for risk-increasing factors (\eg anal sex)
+affecting most of a large number of sex acts ($\alpha > 1000$); and
+larger for risk-increasing factors (\eg anal sex)
 affecting a minority of a moderate number of sex acts ($\alpha \approx 100$).
 %===================================================================================================
 \subsection{Partnership Durations}\label{foi.exp.dur}
@@ -95,7 +96,7 @@ implicitly assumed a maximum partnership duration $\delta \le 1$ year.
 As such, the adjustment for inert sex acts \eqref{eq:B} would have reduced effect.
 This reduction can be quantified via
 the effective probability of transmission per sex act $\beta'$
---- \ie tangent slopes in Figure~\ref{fig:binom.dur} --- defined as:
+(tangent slopes in Figure~\ref{fig:binom.dur}) defined as:
 \begin{equation}\label{eq:beta.eff}
   \beta' = \frac{B}{A} = \frac{1 - {(1 - \beta)}^{A}}{A}
 \end{equation}
@@ -120,7 +121,7 @@ to overall transmission, as further evidenced below in \sref{foi.exp.model}.
     $\beta = 0.34\%$: probability of transmission per sex act (fixed) \cite{Boily2009};
     $F$: frequency of sex per partnership (per year, log scale);
     $\delta$: partnership duration (years, linear scale);
-    $\beta_1, \beta_\delta$: effective probability of transmission per sex act,
+    $\beta'_1, \beta'_\delta$: effective probability of transmission per sex act,
       for 1 year \vs total partnership duration, respectively.}
 \end{figure}
 %===================================================================================================
@@ -132,13 +133,12 @@ We focused on two aspects of classic approaches:
 whether or not partnership durations are effectively capped at 1 year (\sref{foi.cla.dur}), and
 whether incidence is aggregated across partnerships as a rate \vs proportion (\sref{foi.cla.ptr}).
 Thus, we considered 3 classic approaches:
-\emph{Instantaneous Rate-Duration}~(\ird),
-\emph{Instantaneous Rate-1-Year}~(\iry), and
-\emph{Instantaneous Proportion-1-Year}~(\ipy),
+\emph{Classic Rate-Duration}~(\ird),
+\emph{Classic Rate-1-Year~}(\iry), and
+\emph{Classic Proportion-1-Year}~(\ipy),
 plus the \emph{Effective Partnerships Adjustment} (\epa) approach
-proposed in \sref{foi.epa}
-(Table~\ref{tab:foi.models}).
-Among these 4 approaches, we sought to characterize (aims):
+proposed in \sref{foi.epa}.
+Among these 4 approaches (Table~\ref{tab:foi.models}), we aimed to characterize:
 \begin{enumerate}
   \item \label{obj:foi.dyn}
   fundamental differences in transmission dynamics under each approach
@@ -193,7 +193,7 @@ sex frequencies per partnership $F$ (see \sref{mod.par.fsex}).
 Then, we derived the required ``downstream parameters'' for each approach
 --- \ie $K$, $F$, and $\delta$ for \epa; $Q$ and $A$ for \ird, \iry, and \ipy\ ---
 as shown in Figure~\ref{fig:diag.foi.par}.
-For aim~\ref{obj:foi.dyn} we used \emph{equal} upstream parameters from \epa model fits,
+For aim~\ref{obj:foi.tpaf} we used \emph{equal} upstream parameters from \epa model fits,
 while for aim~\ref{obj:foi.dyn} we used \emph{approach-specific} parameters.
 \par
 Appendix~\ref{sr.cal} provides detailed results of model calibration under the \epa approach.
@@ -214,29 +214,8 @@ Most posterior parameter distributions also differed significantly among approac
   \label{fig:diag.foi.par}
   \floatfoot{\fffoi. See \cite{Knight2023bias} for $K$ equation.}
 \end{figure}
-%---------------------------------------------------------------------------------------------------
-\paragraph{Transmission-Driven Seroconcordance}
-Figure~\ref{fig:fit.tdsc.foi} illustrates the modelled
-transmission-driven seroconcordance (TDSC) proportion for each partnership type
-among infected individuals --- \ie using denominator (b) from \sref{foi.epa.tdsc}.
-This model output is only possible under the \epa approach, and reflects
-the relative reduction in onward transmission risk among infected individuals
-due to infections ``trapped'' within partnerships.
-The TDSC proportion increases rapidly for all partnership types during epidemic growth,
-but later declines alongside HIV incidence.
-% TODO: (?) % TDSC is related to: incidence (convolve) ptr duration distribution
-The TDSC proportion tends to be higher for
-longer partnerships (\eg main/spousal \vs other types) and for
-partnership types with lower concurrency (\eg casual \vs sex work).
-Since the TDSC proportion varies across time, partnership types, and risk groups,
-it may be challenging to define a simplified incidence adjustment
-to account for trapped infections in existing transmission models.
-\begin{figure}
-  \centering\includegraphics[scale=\fitscale]{fit.tdsc.base.all}
-  \caption{Modelled transmission-driven seroconcordance within different partnership types}
-  \label{fig:fit.tdsc.foi}
-  \floatfoot{\fffit; \ffribbon.}
-\end{figure}
+% JK: FYI, I moved the paragraph & Figure on "Transmission-Driven Seroconcordance" from here to the appendix,
+%     since it disrupted the flow of expected results given the 2 aims for this experiment section.
 %---------------------------------------------------------------------------------------------------
 \subsubsection{Transmission Dynamics using Equal Parameters}\label{foi.exp.mod.dyn}
 Figure~\ref{fig:foi.ep.incidence} illustrates HIV incidence among
@@ -246,7 +225,7 @@ Specifically, Figure~\ref{fig:foi.ep.incidence.raw} illustrates incidence per pe
 (\epa repeated across panels for comparison)
 and Figure~\ref{fig:foi.ep.incidence.rel} illustrates relative differences \vs the \epa approach.%
 \footnote{Relative differences were ``paired'' according to each parameter set $k$,
-  and computed as $(\textsc{ixx}_k - \epa_k) / \epa_k$.}
+  and computed as $(\textsc{cxx}_k - \epa_k) / \epa_k$.}
 We made the following observations and hypothesized explanations.
 \par
 First, incidence among lower risk groups
@@ -258,7 +237,7 @@ including a positive feedback loop via
 increasing HIV prevalence among lower risk individuals
 given like-with-like mixing (see \sref{mod.par.mix.odds}).
 Second, incidence differences between
-the 1-year approaches (\iry,~\ipy) \vs \epa generally grew over time.
+the 1-year approaches (\iry,~\ipy) and \epa generally grew over time.
 The \epa approach explicitly models the accumulation of
 transmission-driven seroconcordant partnerships (Figure~\ref{fig:fit.tdsc})
 wherein all sex acts are inert.
@@ -276,6 +255,7 @@ shorter partnerships contribute the majority of new infections,
 especially during epidemic growth.
 % TODO: (*) why does ird > epa before 1990: instant onward transmission risk?
 \begin{figure}
+  \vskip-8mm % HACK
   \subcapoverlap
   \foreach \var in {raw,rel}{
   \begin{subfigure}{\linewidth}

@@ -37,7 +37,7 @@ but the timing of specific sex acts or other events within partnerships
 cannot be captured in classic compartmental models.
 Further implications of this classic approach
 and alternate modelling frameworks which avoid this assumption
-are discussed below in \sref{foi.cla.lims}, \ref{foi.epa}, and \ref{sr.foi.alt}
+are discussed below in Table~\ref{tab:foi.cla.lims}, \sref{foi.epa} and \ref{sr.foi.alt}
 \par
 Thus, over the last 3 decades, different force of infection equations
 have been designed for compartmental models which
@@ -121,7 +121,7 @@ reflecting different interpretations of $\alpha_f$:%
   this distinction is not possible or necessary, because
   all contacts (sex acts) between two compartments (risk groups) are assumed to be independent.}
 \begin{itemize}
-  \item \textbf{{Within}-Partnership Heterogeneity (WPH)}:
+  \item \textbf{{Within}-Partnership Heterogeneity (WPH):}
   modelled partnerships are identical, but comprise heterogeneous acts
   --- $\alpha_f$ denotes a proportion of acts in each partnership
   (Figure~\ref{fig:binom.xph} left).
@@ -129,7 +129,7 @@ reflecting different interpretations of $\alpha_f$:%
   \begin{equation}\label{eq:B.wph}
     B_{\wph} = 1 - \prod_f {(1 - \beta_f)}^{A\alpha_f}
   \end{equation}
-  \item \textbf{{Between}-Partnership Heterogeneity (BPH)}:
+  \item \textbf{{Between}-Partnership Heterogeneity (BPH):}
   modelled partnerships are different, but each comprise identical acts
   --- $\alpha_f$ denotes a proportion of partnerships
   (Figure~\ref{fig:binom.xph} right).
@@ -169,13 +169,11 @@ sex acts with condoms \vs without condoms
 should be aggregated as WPH, with $\alpha_f = 0.5$.
 By contrast, heterogeneity in individual-level factors like infection stage or treatment status
 should be aggregated as BPH,%
-\footnote{\label{foot:xph.future}
+\footnote{\label{foot:xph.future}%
   Individual-level factors should be aggregated as BPH because
   a given partner has exactly one current infection stage or treatment status;
   of course, this stage/status could evolve over the course the partnership,
-  but this future trajectory is not explicitly modelled
-  --- which only serves to highlight the limitations of
-  either approach to aggregating heterogeneity in $\beta$.}
+  but this future trajectory is not explicitly modelled.}
 with $\gamma_g$ as the conditional prevalence of each stage/status~$g$ among infected partners.
 In fact, aggregating infection stage and treatment status is often deferred to
 the full force of infection equation (see \sref{foi.cla.ptr}) using an equivalent form,
@@ -214,8 +212,8 @@ As in \sref{foi.cla.xph}, there are two main approaches to aggregating partnersh
   %     but expect reviewer might ask...
 \end{itemize} where:
 $Q_{pii'}$ is the rate of type-$p$ partnership change between groups $i$ and $i'$,%
-\footnote{This matrix $Q_{pii'}$ is often broken down into
-  an overall partnership change rate $Q_{pi}$ and a mixing matrix $\rho_{pii'}$.}
+% \footnote{This matrix $Q_{pii'}$ is often broken down into
+%   an overall partnership change rate $Q_{pi}$ and a mixing matrix $\rho_{pii'}$.}
 $B_{pii'h'}$ is the average per-partnership probability of transmission
 from group/infection stage $i'h'$ to group $i'$ via partnership type $p$,
 and $I_{i'h'}/N_{i'}$ is the prevalence of infection stage $h'$ among group $i'$.
@@ -228,15 +226,16 @@ Yet, in principle, incidence proportion could be more precise than incidence rat
 Since most models are now solved using numerical computation (rather than analytically),
 this period $\Delta_t$ could be matched to the timestep of the numerical solver.%
 \footnote{\label{foot:ode}%
-  Popular numerical solvers include:
+  Popular numerical solvers (\eg
   \href{https://docs.scipy.org/doc/scipy/reference/generated/scipy.integrate.odeint.html}
   {\texttt{scipy.integrate.odeint}} in Python,
   \href{https://cran.r-project.org/web/packages/deSolve/index.html}
-  {\texttt{deSolve::lsoda}} in R, and
+  {\texttt{deSolve::lsoda}} in R,
   \href{https://www.mathworks.com/help/matlab/ref/ode45.html}
-  {\texttt{ode45}} in MATLAB.
-  These numerical solvers can use adaptive timesteps for precision,
-  but only pass the current time $t$, not the timestep $\Delta_t$, to the derivative computing function.}
+  {\texttt{ode45}} in MATLAB)
+  often use adaptive timesteps for precision,
+  but only pass the current time $t$, not the timestep size $\Delta_t$,
+  to the derivative computing function.}
 However, the added precision may be insignificant, because such timesteps should already be small.%
 \footnote{If the timestep must remain large due to computational constraints, then
   modellers should consider whether any other rates, especially large rates,
@@ -268,11 +267,12 @@ Then, if $Q \ge 1$ is used in the model,
 the total sex acts per partnership can (and should) be reduced to reflect up to one year
 --- \ie $A \le F$, or effectively $\delta \le 1$ year.
 \par
-Using $Q \ge 1$ and $A \le F$
+However, using change rate $Q \ge 1$ and sex acts $A \le F$
 can overestimate transmission via longer ($\delta > 1$ year) partnerships,
 because the proportion of inert sex acts is effectively underestimated.
-On the other hand, using the true $Q < 1$ and $A > F$
-can delay transmission in longer partnerships
+On the other hand, using the true
+slower change rate $Q < 1$ and larger number of sex acts $A > F$
+can delay transmission in longer partnerships,
 because inert sex acts which truly accumulate later in partnerships
 are modelled as an average proportion throughout the partnership
 (\ie tangents \vs curve in Figure~\ref{fig:binom}).
@@ -286,76 +286,12 @@ the number of current partners $K$ and the frequency of sex with each partner $F
 The overall rate of sex would be the same: $QA = KF$.
 In some ways, this $KF$ parameterization is more intuitive,
 and it will be useful in our new force of infection approach (\sref{foi.epa}).
-%===================================================================================================
-\subsection{Limitations of Classic Approaches}\label{foi.cla.lims}
-The limitations of the above approaches to modelling HIV transmission via sexual partnerships,
-along with their implications for existing model-based evidence,
-can be summarized as follows (see also \cite{Rao2021}).
-Alternate modelling frameworks which seek to overcome these limitations
-are described in \sref{sr.foi.alt}.
 %---------------------------------------------------------------------------------------------------
-\paragraph{Instantaneous Partnerships}
-\eqrefs{eq:foi.ir}{eq:foi.ip} both include
-the current HIV prevalence $I/N$ directly in the force of infection.
-Thus, newly infected individuals are modelled to be
-immediately at risk of onward transmission,
-including via the same partnership type by which they were infected
-(albeit with a small absolute rate reduction due to the smaller susceptible population),
-because infection and partnership change are modelled to occur simultaneously
---- \ie ``instantaneous partnerships''.
-Similarly, individuals who recently transmitted to a given partner are also modelled to be
-at risk of transmitting (again) via the same partnership type.
-In reality, HIV incidence and prevalence are not necessarily proportional, because
-some prevalent infections become ``trapped'' within partnerships following transmission,
-especially longer partnerships.
-%---------------------------------------------------------------------------------------------------
-\paragraph{Aggregating Past/Future Sex Acts}
-The instantaneous partnerships assumption is directly related to inert sex acts,
-because the delay in onward transmission risk that is missing under instantaneous partnerships
-reflects the same post-transmission period within partnerships
-wherein additional sex acts cannot result in more infections.
-The prevailing solution to this issue is to
-define the per-partnership probability of transmission $B$ by
-aggregating competing risks from each sex act within a given partnership via \eqref{eq:B} et al.
-However, as described in \sref{foi.cla.dur}, this approach introduces a trade off between
-capturing the true proportion of inert sex acts in longer partnerships
-(using the true partnership duration~$\delta$)
-\vs capturing the true magnitude of early transmission within partnerships
-(using \eg $\delta \le 1$).
-These two options would then underestimate or overestimate
-the contribution of longer partnerships to overall transmission, respectively.
-Moreover, the sex acts aggregated within each partnership via \eqrefr{eq:B}{eq:B.xph}.
-are almost always parameterized to reflect current conditions
---- \ie HIV stage, treatment status, condom use, etc. ---
-even though such conditions evolve over the course of partnerships,
-especially longer partnerships.%
-\footnote{This issue also parallels limitations of cross-sectional HIV risk factor analyses,
-  where risk factors are often implicitly modelled as fixed,
-  but true risk accumulates over time with cumulative exposure to dynamic risk factors.}
-The implications of aggregating these past/future sex acts are not immediately obvious,
-and likely depend on specific factors and conditions.
-%---------------------------------------------------------------------------------------------------
-\paragraph{Incidence Proportion}
-Risk from multiple partnerships is sometimes aggregated as
-incidence proportion $\lambda^\ip$ via \eqref{eq:foi.ip}.
-As noted in \sref{foi.cla.ptr}, this approach is not inherently wrong,
-but the specified time period $\Delta_t = 1$ often is.
-This $\Delta_t$ should be matched to the timestep of the numerical solver,
-but $\Delta_t = 1$ year is often used,
-and the resulting incidence applied as a rate over smaller timesteps, reducing transmission.
-Since $\lambda^\ip$ saturates at 1 --- similar to $B(A)$ in Figure~\ref{fig:binom.dur} ---
-transmission to higher risk groups is disproportionately reduced.
-%---------------------------------------------------------------------------------------------------
-\paragraph{Within \vs Between Partnership Heterogeneity}
-A final limitation of classic approaches is the apparent lack of distinction between
-within- \vs between-partnership heterogeneity when computing
-the average per-partnership probability of transmission $B$.
-Both WPH and BPH --- \ie \eqrefs{eq:B.wph}{eq:B.bph} --- and combinations thereof, have been used
-to model modified transmission risk in a proportion of sex acts due to
-HIV stage, treatment status, PrEP use, condom use, STI co-infection, circumcision, and more,
-but the choice of aggregation model is almost never explicitly justified.
-For some factors, there may be no ``correct'' choice,
-but modellers should be aware of the assumptions implied by their choice.
-The implications of model choice for transmission dynamics
-mainly derive from the fact that $B_{\wph} \ge B_{\bph}$,
-but even then differences are often small (see \sref{foi.exp.xph}).
+\paragraph{Summary}
+To conclude, Table~\ref{tab:foi.cla.lims} summarizes
+the limitations of classic HIV force of infection approaches.
+\begin{table}[h]
+  \caption{Summarized limitations of classic HIV force of infection approaches}
+  \label{tab:foi.cla.lims}
+  \input{tab.cla.lims}
+\end{table}

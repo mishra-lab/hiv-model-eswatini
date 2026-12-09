@@ -32,7 +32,7 @@ then only the partnership type involved in transmission should be reduced.
 This adjustment to ``effective partnerships'' can then be applied
 until these individuals change partners
 % TODO: (*) but part of partnership has already passed, so delta_new < delta_total
-%       update: now noted in foi.epa.lim
+%       update: now noted in foi.epa.lims
 --- at a rate inversely related to the partnership duration: $\delta^{-1}$.
 However, during this period, these individuals can/should still be modelled
 to progress as usual through different stages of infection, treatment, etc.
@@ -54,21 +54,22 @@ Thus, the rate of entry to this stratum among susceptibles is defined by
 the force of infection without aggregating across partnership types: $\lambda_{p}$.
 Individuals may then transition from $\p > 0$ to $\p = 0$
 upon changing partnerships, at a rate $\delta_p^{-1}$
-(this rate is an approximation, as discussed below in \sref{foi.epa.lim}).
+(this rate is an approximation, as discussed below in \sref{foi.epa.lims}).
 Finally, individuals may re-enter any stratum $\p > 0$
 if they transmit infection via partnership type $p$.
 We denote the corresponding rate as $\lambda'_{p}$,
 representing the per-person rate of \emph{transmission},
 not \emph{acquisition} as in $\lambda_{p}$.
-This rate $\lambda'_{p}$ is not defined or needed in classic approaches (\sref{foi.cla})
+This rate $\lambda'_{p}$ is not defined or needed in classic approaches,
 but we develop the necessary equations below in \sref{foi.epa.eq}.
-The issue of multiple concurrent post-transmission partnerships is discussed in \sref{foi.epa.mp}.
+The issue of multiple concurrent post-transmission partnerships is discussed in \sref{foi.epa.mp},
+and limitations of this approach are discussed in \ref{foi.epa.lims}.
 \begin{figure}
   \centering\includegraphics[scale=1]{model.hp}
   % JK: revised this figure to more clearly show the multiple partnership-type-specific flows
-  \caption{Modelled states in the effective partnerships adjustment (EPA) approach:
-    stages of infection and a new stratification $\p$ to track
-    the proportions of individuals in post-transmission partnerships of each type}
+  \caption{Modelled states in the \emph{Effective Partnerships Adjustment} (EPA) approach:
+    illustrative stages of infection and a new stratification $\p$ to track
+    the proportions of individuals in post-transmission partnerships of \mbox{each type}} % TEMP
   \label{fig:model.hp}
   \floatfoot{
     $S$: susceptible;
@@ -116,7 +117,7 @@ This \eqref{eq:M.I} is the key equation whereby
 the numbers of ``effective type-$p$ partnerships'' among
 individuals in stratum $\p$ are reduced by 1.
 The implications for mixing among risk groups
-are discussed below in \sref{foi.epa.lim}.
+are discussed below in \sref{foi.epa.lims}.
 % JK: changed the sentence above.
 % TODO: (*) double-check that this reduction should be propagated through the mixing patterns
 % SM: not sure I follow what this means re: propogated through the mixing patterns?
@@ -131,7 +132,7 @@ are discussed below in \sref{foi.epa.lim}.
 %     I think it may be a simple fix, so I will try to think more addition
 %     update to this section and maybe we can discuss how to proceed.
 % JK: Update: It would not be a simple fix ...
-%     However, I added section {foi.epa.lim} below to discuss the issue more transparently.
+%     However, I added section {foi.epa.lims} below to discuss the issue more transparently.
 Next, we define the total (population-level, not per-person) rate of transmission
 from group $i'$ and infection stage $h'$ to group $i$ via type-$p$ partnerships as:
 \begin{equation}
@@ -201,7 +202,7 @@ because in \eqref{eq:M.I}, $M_{I,pih}$ approaches zero as $I_{ih\p}$ approaches 
 --- i.e. all type-$p$ partnerships become seroconcordant-infected,
 and no more transmission can occur via these partnerships until partners change.
 %===================================================================================================
-\subsection{Limitations}\label{foi.epa.lim}
+\subsection{Limitations}\label{foi.epa.lims}
 There are two key limitations of the EPA approach, concerning
 partnership durations and mixing between risk groups.
 First, the mean duration of type-$p$ partnerships $\delta_p$
@@ -264,7 +265,7 @@ defined by modelled strata --- \eg sex, activity group, HIV state, etc.
 While denominator (a) may be interesting conceptually,
 denominator (b) can be more directly interpreted as
 an approximate relative reduction in onward transmission risk among infected individuals
-due to infections ``trapped'' within partnerships.
+due to infections trapped within partnerships.
 The actual total reduction would be weighted by
 the probability of transmission per sex act, sex frequency, etc.
 We also note that a single post-transmission partnership
