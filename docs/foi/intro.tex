@@ -1,8 +1,15 @@
 \section{Introduction}\label{intro}
-In compartmental models of infectious disease transmission,  %SM: the intro is great and my only suggestion is to start with telling reader what is a compartmental model of disease transmission. e.g. The most common approach to modeling (or simulating) the transmission dynamics, or spread, of infectious diseases is with compartmental models, as a system of coupled differential equations. In compartmental models, the "force of infection"....
-the ``force of infection'' equation defines
+% SM: the intro is great and my only suggestion is to
+%     start with telling reader what is a compartmental model of disease transmission.
+%     e.g. The most common approach to modeling (or simulating)
+%     the transmission dynamics, or spread, of infectious diseases is with compartmental models,
+%     as a system of coupled differential equations.
+% JK: Ah, good point!
+Compartmental models remain the dominant framework
+for modelling the transmission dynamics of infectious diseases.
+In such models, the ``force of infection'' equation defines
 the rate at which susceptible individuals acquire infection.
-In the simplest compartmental transmission models,
+In the simplest models,
 the force of infection $\lambda$ can be defined as:
 \begin{equation}\label{eq:foi.simple}
   \lambda = C \beta \frac{I}{N}
@@ -64,3 +71,4 @@ via sexual partnerships in compartmental models, we sought to:
 critically review assumptions and limitations of prior approaches (\sref{foi.cla}),
 propose a new approach which overcomes several limitations of prior approaches (\sref{foi.epa}),
 and compare key model outputs under prior \vs proposed approaches (\sref{foi.exp}).
+\enlargethispage{\baselineskip} % HACK
