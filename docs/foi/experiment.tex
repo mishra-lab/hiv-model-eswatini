@@ -1,4 +1,5 @@
-\section{Experiments}\label{foi.exp} %SM: reads really well! 
+\section{Experiments}\label{foi.exp}
+% SM: reads really well!
 In this section, we present three experiments (methods and results) to
 % SM: consider indicating number of experiments as can help reader with expectatons...
 highlight differences among the various classic and newly proposed EPA approaches
@@ -41,6 +42,7 @@ using a base per-act probability of transmission $\beta = 0.34$\%
 as a representative value for HIV \cite{Boily2009}.
 \par
 \begin{figure}
+  \vspace{-8mm} % TEMP
   \centering\includegraphics[scale=.6]{B.xph.surf}
   \caption{Average per-partnership probability of transmission $B$
     given heterogeneity in the per-act probability of transmission $\beta$
@@ -224,9 +226,7 @@ FSW, clients, and everybody else (``lower risk'')
 under each approach using equal parameters.
 Specifically, Figure~\ref{fig:foi.ep.incidence.raw} illustrates incidence per person-year
 (\epa repeated across panels for comparison)
-and Figure~\ref{fig:foi.ep.incidence.rel} illustrates relative differences \vs the \epa approach.%
-\footnote{Relative differences were ``paired'' according to each parameter set $k$,
-  and computed as $(\textsc{cxx}_k - \epa_k) / \epa_k$.}
+and Figure~\ref{fig:foi.ep.incidence.rel} illustrates relative differences \vs the \epa approach.
 We made the following observations and hypothesized explanations.
 \par
 First, incidence among lower risk groups
@@ -256,7 +256,7 @@ shorter partnerships contribute the majority of new infections,
 especially during epidemic growth.
 % TODO: (*) why does ird > epa before 1990: instant onward transmission risk?
 \begin{figure}
-  \vskip-8mm % HACK
+  \vspace{-8mm} % TEMP
   \subcapoverlap
   \foreach \var in {raw,rel}{
   \begin{subfigure}{\linewidth}
@@ -271,7 +271,8 @@ especially during epidemic growth.
   \label{fig:foi.ep.incidence}
   \floatfoot{\fffoi;
     \sfref{fig:foi.ep.incidence.raw} absolute incidence;
-    \sfref{fig:foi.ep.incidence.rel} relative differences: $(\textsc{ixx}_k - \epa_k) / \epa_k$;
+    \sfref{fig:foi.ep.incidence.rel} relative differences:
+      $(\textsc{cxx}_k - \epa_k) / \epa_k$ for parameter set $k$;
     \ffpopz; \ffribbon.}
 \end{figure}
 \par

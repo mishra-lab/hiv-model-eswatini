@@ -4,10 +4,13 @@
 \RequirePackage{mathtools,underscore}
 \RequirePackage[marginal,bottom,stable]{footmisc}
 \RequirePackage[T1]{fontenc}
+\RequirePackage{enumitem}
+\setlist{itemsep=0pt,topsep=0pt}
 \predisplaypenalty=9999
 \widowpenalty9999
 \clubpenalty9999
 \frenchspacing
+\setlength{\skip\footins}{\baselineskip}
 \renewcommand{\topfraction}{.85}
 \renewcommand{\bottomfraction}{.7}
 \renewcommand{\textfraction}{.15}
@@ -44,9 +47,10 @@
 % tables
 \RequirePackage{booktabs,multicol,multirow,array,lscape,longtable}
 \newcolumntype{R}{r<{\null\hskip-\arraycolsep\null~}}
+\makeatletter\g@addto@macro{\endtabular}{\iskip}\makeatother % HACK
 %---------------------------------------------------------------------------------------------------
 % floatfoot
-\newcommand{\floatfoot}[2][1]{\nopagebreak\vskip\abovecaptionskip\par
+\newcommand{\floatfoot}[2][1]{\nopagebreak\par
   \parbox{#1\linewidth}{\footnotesize#2}}
 \newcommand{\ffpbar}[1][calibration target]{points and error bars: mean and 95\%~CI for each #1}
 \newcommand{\ffbox}[1][model fits]{whiskers, boxes, and midlines: 95\%~CI, 50\%~CI, median of #1}

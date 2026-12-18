@@ -1,13 +1,15 @@
 \NeedsTeXFormat{LaTeX2e}
 \ProvidesClass{ms}
-[2024/02/26 v0.1.4 Manuscript Class]
+[2026/12/17 v0.2.0 Manuscript Class]
 % options
 \RequirePackage{kvoptions}
 \SetupKeyvalOptions{family=ms,prefix=ms@}
 \DeclareStringOption[numeric-comp]{bibstyle}
 \DeclareStringOption[35mm]{margin}
 \DeclareStringOption[onehalf]{spacing}
+\DeclareStringOption[\medskipamount]{skip}
 \DeclareBoolOption[false]{blind}
+\DeclareBoolOption[false]{lineno}
 \DeclareOption*{\PassOptionsToClass{\CurrentOption}{article}}
 \ExecuteOptions{}
 \ProcessKeyvalOptions*
@@ -15,12 +17,20 @@
 \LoadClass{article}
 % spacing
 \RequirePackage[margin=\ms@margin]{geometry}
-\setlength{\parskip}{1ex}
-\setlength{\parindent}{0ex}
-\setlength{\abovecaptionskip}{\medskipamount}
-\setlength{\belowcaptionskip}{\medskipamount}
+\setlength{\parindent}{0pt}
+\def\iskip{\vskip\ms@skip}
+\setlength{\parskip}{\ms@skip}
+\setlength{\abovedisplayskip}{\ms@skip}
+\setlength{\belowdisplayskip}{\ms@skip}
+\setlength{\abovecaptionskip}{\ms@skip}
+\setlength{\belowcaptionskip}{\ms@skip}
 \newlength{\metalabel}\setlength{\metalabel}{.15\linewidth}
-\RequirePackage[\ms@spacing spacing]{setspace}
+\RequirePackage[\ms@spacing spacing,nodisplayskipstretch]{setspace}
+% line numbers
+\ifms@lineno\RequirePackage{lineno,accsupp}
+  \def\lnfont{\scriptsize\ttfamily}
+  \renewcommand{\linenumberfont}[1]{%
+    \BeginAccSupp{ActualText={}}\lnfont{#1}\EndAccSupp{}}\fi
 % meta-data
 \RequirePackage{authblk}
 \newcommand{\blind}[1]{\ifms@blind\textsc{redacted}\else#1\fi}
